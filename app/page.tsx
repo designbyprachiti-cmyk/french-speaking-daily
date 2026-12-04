@@ -1,69 +1,37 @@
-import Image from "next/image";
+import FrenchPlayground from "./french-playground";
+import { workshop } from "./workshop";
 
+const topics = [
+  ["Break the ice", "Say bonjour, greet someone and ask how they are.", "Bonjour, ça va ?"],
+  ["Make it personal", "Introduce your name, where you live and what you do.", "Je m’appelle…"],
+  ["Find your words", "Talk about your age and the things you enjoy.", "J’aime…"],
+  ["Put it all together", "Practise a 45–60-second introduction, in your own words.", "À vous de parler !"],
+];
+const faqs = [
+  ["I don’t know any French. Can I join?", "Absolutely. This workshop is designed for complete beginners (Pre-A1). You can start with your very first bonjour."],
+  ["What will I be able to do afterwards?", "The workshop works towards one practical outcome: delivering a 45–60-second self-introduction in French. You’ll practise speaking about yourself through guided activities."],
+  ["Where and when does it happen?", "It’s a live online workshop lasting 90 minutes. Check the booking card for the latest schedule and enrollment details. Times are shown in Indian Standard Time (IST)."],
+  ["Is this a full French course?", "No. This is a focused, one-session introduction to speaking French. It’s a way to try the language before deciding whether a longer course is right for you."],
+  ["What should I bring?", "A device with a microphone, a stable internet connection and a willingness to have a go. A notebook is handy, too."],
+];
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+  return <>
+    <a className="skip-link" href="#main">Skip to content</a>
+    <header className="header shell"><a href="#" className="brand" aria-label="French speaking daily home"><span className="brand-mark">f<span>.</span></span><span>french speaking<span className="brand-daily">daily</span></span></a><nav aria-label="Main navigation"><a href="#experience">The experience</a><a href="#learn">What you’ll learn</a><a href="#questions">FAQs</a></nav><a className="button small" href="#enroll">Explore the workshop</a></header>
+    <main id="main">
+      <section className="hero shell">
+        <div className="hero-copy"><p className="eyebrow"><span className="little-star">✳</span> A LITTLE FRENCH. A NEW BEGINNING.</p><h1>Your first<br/>French words.<br/><em>Your own story.</em></h1><p className="hero-description">You don’t need a plane ticket to begin.<br/>Introduce yourself in French in a friendly, live workshop made for Indian beginners.</p><div className="hero-actions"><a className="button" href="#enroll">Find your bonjour · ₹399</a><a className="text-link" href="#learn">Take a peek inside</a></div><p className="hero-footnote">90 minutes <span>·</span> Live online <span>·</span> No French needed</p></div>
+        <FrenchPlayground />
+      </section>
+      <div className="detail-strip"><div className="shell strip-inner"><span>Small group.<br/><strong>Room for your voice.</strong></span><span>Complete beginners<br/><strong>Start exactly where you are.</strong></span><span>One practical outcome<br/><strong>Your 60-second introduction.</strong></span><span className="strip-french" lang="fr">On commence ?</span></div></div>
+      <section id="experience" className="section shell experience"><div><p className="eyebrow">A FIRST STEP, NOT A BIG COMMITMENT</p><h2>Curious about French?<br/><em>That’s enough.</em></h2></div><div className="experience-copy"><p>Maybe it’s a future trip. A love for French films. Or simply the joy of learning something that’s just for you.</p><p>Skip the pressure of signing up for a long course. Spend 90 minutes saying new words out loud, trying things together and making a little space for French in your life.</p><div className="audience"><span>The curious traveller</span><span>The after-work learner</span><span>The “just for me” beginner</span></div></div></section>
+      <section id="learn" className="section curriculum"><div className="shell"><div className="section-heading"><div><p className="eyebrow">INTRODUCE YOURSELF IN FRENCH</p><h2>From “bonjour”<br/><em>to being yourself.</em></h2></div><p>A little guidance. Plenty of speaking.<br/>Here’s what we’ll practise together.</p></div><div className="topic-grid">{topics.map(([title, body, phrase]) => <article key={title}><span className="topic-symbol" aria-hidden="true">{title === "Break the ice" ? "✳" : title === "Make it personal" ? "☺" : title === "Find your words" ? "♡" : "✦"}</span><h3>{title}</h3><p>{body}</p><span className="topic-french" lang="fr">{phrase}</span></article>)}</div><div className="outcome"><span className="outcome-label">YOUR TAKEAWAY</span><p>A 45–60-second introduction.<br className="mobile-break"/> In French. About <em>you.</em></p><span className="outcome-spark" aria-hidden="true">✷</span></div></div></section>
+      <section className="section shell teacher"><div className="teacher-art" aria-hidden="true"><span className="art-small">LEARN. SPEAK. REPEAT.</span><span className="art-bonjour" lang="fr">bon<br/>jour<span>!</span></span><span className="art-footer">a language is better shared.</span></div><div><p className="eyebrow">BEHIND FRENCH SPEAKING DAILY</p><h2>A love for the language.<br/><em>A space to share it.</em></h2><p>“I’m a passionate learner myself. I love French, and I love helping others find their way into the language.”</p><p className="muted">That’s the idea behind French Speaking Daily: short, theme-based workshops that bring language and culture into real conversations. With speaking activities, games and the freedom to try.</p><a className="text-link" href="#enroll">Come learn with us</a></div></section>
+      <section id="enroll" className="enroll-section"><div className="shell enroll-grid"><div><p className="eyebrow">YOUR FIRST FRENCH WORKSHOP</p><h2>90 minutes.<br/>A whole new<br/><em>way to say hello.</em></h2><p>Come curious. Leave with the words<br/>to introduce yourself in French.</p><span className="enroll-scribble" lang="fr">À très bientôt ♡</span></div><div className="booking-card"><div className="booking-header"><span>LIVE ONLINE WORKSHOP</span><span>PRE-A1</span></div><h3>Introduce yourself<br/>in French</h3><p className="price">₹{workshop.price}<span> / person</span></p><p className="price-caption">One workshop. One small beginning.</p><dl><div><dt>Duration</dt><dd>90 minutes</dd></div><div><dt>When</dt><dd>{workshop.date}<small>{workshop.time}</small></dd></div><div><dt>Format</dt><dd>Live online</dd></div><div><dt>Group size</dt><dd>Planned for 8–12 learners</dd></div></dl>{workshop.enrollmentUrl ? <a className="button booking-button" href={workshop.enrollmentUrl} rel="noopener noreferrer" target="_blank">Enroll for ₹{workshop.price}</a> : <><button className="button booking-button" disabled>Enrollment opens soon</button><p className="booking-note">Booking details will be added soon. No payments are being collected yet.</p></>}</div></div></section>
+      <section className="section shell upcoming"><div className="section-heading"><div><p className="eyebrow">MORE LITTLE ADVENTURES</p><h2>Where will French<br/><em>take you next?</em></h2></div><p>On the drawing board.<br/>Future workshops, shaped by your curiosity.</p></div><div className="upcoming-list">{[["Un café, s’il vous plaît", "Order at a French café", "90 minutes"], ["On parle ?", "Have a two-minute conversation", "90 minutes"], ["Un peu, chaque jour", "7-day speaking challenge · A1–A2", "45 minutes / day"], ["French for me", "For Indian women and homemakers", "4 classes over 2 weeks"]].map(([french, title, duration]) => <div key={title}><h3 lang="fr">{french}</h3><span>{title}</span><span>{duration}</span><span className="soon">In the works</span></div>)}</div></section>
+      <section className="schools shell"><div><p className="eyebrow">FOR SCHOOLS & TEAMS</p><h2>A little French.<br/>A shared experience.</h2><p>Bring language and culture to your classroom or workplace.<br/>Ask about a customised workshop for your group.</p></div><div><p className="school-price">School workshops <span>1 day / 3 days</span></p><div className="school-row"><span>Online</span><strong>₹7,000 / ₹20,000</strong></div><div className="school-row"><span>Offline</span><strong>₹10,000 / ₹25,000</strong></div>{workshop.contactEmail ? <a className="text-link" href={`mailto:${workshop.contactEmail}?subject=Group%20French%20workshop`}>Enquire about a group workshop</a> : <p className="school-note">Group enquiry details coming soon.</p>}</div></section>
+      <section id="questions" className="section shell faq"><div><p className="eyebrow">BEFORE YOU SAY BONJOUR</p><h2>A few good<br/><em>questions.</em></h2></div><div>{faqs.map(([question, answer]) => <details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></section>
+    </main>
+    <footer className="shell footer"><a className="brand" href="#"><span className="brand-mark">f<span>.</span></span><span>french speaking<span className="brand-daily">daily</span></span></a><p>A little French, every day.</p><span>Made for curious minds in India.</span></footer>
+  </>;
 }

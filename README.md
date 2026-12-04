@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# French Speaking Daily
 
-## Getting Started
+Next.js landing page for the 90-minute live introduction workshop at INR 399.
+Source offer: French workshop essentials.docx.
 
-First, run the development server:
+## Run
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Run `pnpm dev` and open http://localhost:3000.
+Run `pnpm build` to validate production.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Before launch
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Set the confirmed date and IST time in app/workshop.ts.
+2. Add the live enrollmentUrl: a hosted payment page or registration form. Without it, enrollment stays closed and no payments are collected.
+3. Set contactEmail to enable group enquiries.
+4. Review the proposed teaching outline, final group size and school pricing.
+5. Provide cancellation/refund terms, contact details and a privacy notice on the registration/payment page. Confirm the final payable price.
+6. Configure checkout to collect participant name and email. Test booking and confirmation. This site does not automatically send meeting invitations.
+7. Deploy this repository to a Next.js host. Localhost is not a public URL.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Payment choices
 
-## Learn More
+Manual: registration form plus bank-account UPI QR/ID. Match transaction references against your bank or merchant app, then send the class link. Screenshots alone are not verification.
 
-To learn more about Next.js, take a look at the following resources:
+Hosted checkout: create a Razorpay or Cashfree payment page and add its HTTPS URL to enrollmentUrl. No payment secrets are needed in this repository. Provider activation/KYC is required.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Later automation: verified payment webhook, participant database and confirmation email. Do not mark bookings paid solely from a browser success redirect.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Files
 
-## Deploy on Vercel
+- app/page.tsx: landing page sections
+- app/french-playground.tsx: interactive phrase preview
+- app/workshop.ts: launch configuration
+- app/globals.css: responsive styling
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+No participant data is stored. The name input only changes the local preview. Browser speech synthesis requires a suitable French voice. Reduced-motion preferences disable the typewriter animation.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+No new runtime dependencies. Plain CSS replaces the unused Tailwind loader, avoiding child-process network requirements in restricted environments.
